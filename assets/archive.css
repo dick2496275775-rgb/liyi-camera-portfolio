@@ -166,3 +166,13 @@ dialog.is-vertical{width:min(94vw,550px)}
  #filmModes button{padding:8px 10px}
 }
 @media(max-width:350px){#filmModes button{padding:7px 8px;font-size:11px}}
+#modal .modal-top{gap:12px}
+#dialog-title{flex:1;min-width:0}
+#quality{border:1px solid #ffffff35;border-radius:18px;padding:7px 9px;background:#1b1b1b;color:#fafafa;font-family:inherit;font-size:13px;line-height:1.4;cursor:pointer;color-scheme:dark}
+#quality:focus-visible{outline:2px solid #c7e892;outline-offset:2px}
+.video-status{display:flex;align-items:center;justify-content:center;gap:12px}
+.video-status:has(#message:empty):has(#retry[hidden]){display:none}
+#retry{color:#c7e892;font-size:13px;flex:none;text-decoration:underline;text-underline-offset:3px}
+#modal #player{max-height:calc(94svh - 192px)}
+@media(max-width:600px){#modal .modal-top{gap:8px}#quality{padding:6px;font-size:12px}#close{width:32px;height:32px}}
+@media(max-height:450px){#modal #player{max-height:calc(94svh - 137px)}}
