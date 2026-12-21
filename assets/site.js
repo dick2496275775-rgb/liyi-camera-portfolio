@@ -146,7 +146,12 @@ function setVideo(level,at=0,play=true){
   const multi=!!(f.sd&&f.tiny)
   quality.hidden=!multi
   quality.options[0].textContent='自动 · '+labels[tier]
-  player.poster=f.cover
+  if(f.cover)player.poster=f.cover
+  const lite=document.getElementById('lite-link')
+  if(lite){
+    lite.hidden=!multi
+    if(multi)lite.href='watch.html#'+f.id
+  }
   const status=(text='',canRetry=false)=>{
     if(version!==id)return
     message.textContent=text;retry.hidden=!canRetry

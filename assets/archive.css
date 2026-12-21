@@ -176,3 +176,6 @@ dialog.is-vertical{width:min(94vw,550px)}
 #modal #player{max-height:calc(94svh - 192px)}
 @media(max-width:600px){#modal .modal-top{gap:8px}#quality{padding:6px;font-size:12px}#close{width:32px;height:32px}}
 @media(max-height:450px){#modal #player{max-height:calc(94svh - 137px)}}
+#lite-link{color:#c7e892;font-size:13px;padding:6px 0}
+#lite-link:hover{text-decoration:underline}
+@media(max-width:435px){#film-index{display:none}#modal .modal-bottom{gap:6px}}

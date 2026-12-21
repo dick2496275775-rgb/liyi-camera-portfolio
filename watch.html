@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0b0c">
+<title>LI YI · 轻量播放</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f7f7f5;background:#0a0b0c;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark}
+header,main{width:min(92%,1380px);margin:auto}
+header,.controls,.status,.title,header b,.playlist button{display:flex;align-items:center}
+header,.controls,.title,.status{justify-content:space-between}
+header{margin-bottom:clamp(24px,5.4vw,72px);padding:21px 0;border-bottom:1px solid #ffffff20;font-size:14px}
+header b{gap:9px;letter-spacing:.08em}
+header svg{color:#b0cdfd}
+header a{text-decoration:none;color:#d1d4d9;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:clamp(28px,4vw,68px);padding-bottom:40px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:hover,header a:hover{color:#c7e892}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #b0cdfd}
+[hidden]{display:none!important}
+.screen{position:relative;isolation:isolate;border-radius:10px;overflow:hidden;background:#020202}
+video{aspect-ratio:16 / 9;object-fit:contain;width:100%;max-height:64svh;display:block;background:#020202}
+#play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#121b25cc,#04070ecc)}
+#play.cover{background:linear-gradient(#0001,#0004),url(data:image/jpeg;base64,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) center/cover}
+#play span{width:62px;height:62px;display:grid;place-items:center;padding-left:3px;border-radius:50%;background:#f7f7f5;color:#070809;box-shadow:0 6px 25px #0004}
+#play:hover span{background:#c7e892}
+.controls{margin-top:15px;font-size:14px}
+.controls button,#retry{padding:7px 0}
+select{font-size:13px;border:1px solid #ffffff35;border-radius:22px;padding:7px 11px;background:#131518}
+.status{gap:10px;font-size:13px;color:#b5b8bc}
+#retry{flex:none;color:#c7e892}
+#message{margin:0}
+.kicker{color:#c7e892;font:12px/1.7 Consolas,monospace;letter-spacing:.07em;margin:22px 0 6px}
+h1{font-size:clamp(24px,2.75vw,48px);font-weight:480;letter-spacing:-.035em;line-height:1.26;margin:0}
+.title{padding:0 0 18px;border-bottom:1px solid #505359}
+h2{font-size:21px;letter-spacing:.025em;margin:0;font-weight:500}
+small{color:#999fa7;font-size:12px}
+.playlist{overflow:auto;max-height:calc(100svh - 235px);scrollbar-width:thin;scrollbar-color:#333 transparent}
+.playlist button{width:100%;gap:14px;border-bottom:1px solid #ffffff15;padding:18px 8px 18px 0;text-align:left;font-size:14px}
+.playlist button[aria-current=true],.playlist button[aria-current=true] i{color:#c7e892}
+.playlist i,.playlist time{font:12px/1.4 Consolas,monospace;color:#999fa7}
+.playlist time{margin-left:auto}
+@media(max-width:810px){main{display:block}header{padding:16px 0;margin-bottom:18px}.title{margin-top:28px;padding:12px 0}.playlist{max-height:none}.playlist button{padding-block:15px}.controls{margin:9px 0}.kicker{margin:16px 0 6px}video.portrait{aspect-ratio:9 / 13;max-height:55svh}#play span{width:50px;height:50px}}
+</style>
+</head>
+<body>
+<header><b><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 10h12.5M21 13l6 11M21 19l-6 11M16 22H3.5M11 19L5 8M11 13l6-11"/></svg>LI YI</b><a href="./">完整作品集 ↗</a></header>
+<main>
+<section>
+ <div class="screen">
+  <video id="player" controls playsinline preload="none" aria-labelledby="title"></video>
+  <button id="play" aria-label="播放当前影片"><span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path fill="currentColor" d="M1 1L19 11 1 21Z"/></svg></span></button>
+ </div>
+ <div class="controls">
+  <button id="prev">← 上一部</button>
+  <select id="quality" aria-label="播放清晰度"><option value="auto">自动 · 省流</option><option value="tiny" selected>省流 240p</option><option value="sd">流畅 360p</option><option value="hd">高清</option></select>
+  <button id="next">下一部 →</button>
+ </div>
+ <div class="status"><p id="message" role="status"></p><button id="retry" hidden>重新加载</button></div>
+ <p class="kicker" id="meta"></p><h1 id="title" aria-live="polite"></h1>
+</section>
+<section><div class="title"><h2>作品片单</h2><small>轻量播放　/　30 部</small></div><div class="playlist"></div></section>
+</main>
+<script>
+'use strict'
+const films=[["f01","XR 比赛作品","虚拟现实",277],["f03","厦大招生宣传片","校园影像",322],["d01","盏中万象","创意影像",136],["f11","西班牙跨文化访谈","人物纪实",419],["f02","善意流动，万物共生","创意影像",109],["f28","GoodSphere 活动纪实","活动现场",101],["f17","敦煌盛典预热 · 上篇","品牌内容",28],["f06","敦煌盛典预热 · 下篇","品牌内容",45],["f22","网红跨境溯源 02","人物纪实",134],["f04","网红跨境溯源 03","人物纪实",116],["f12","洛杉矶共创活动 · 中文版","活动现场",146],["f05","洛杉矶共创活动 · 英文版","活动现场",145],["f24","小飞象","创意影像",75],["f08","OMG · 达人探店","社媒短片",42],["f18","九月商家宣传片","品牌内容",77],["f21","共创品牌伙伴","活动现场",166],["f16","海外达人招募令","品牌内容",54],["f19","社媒引爆全球订单","品牌内容",87],["f09","网红跨境溯源 01","人物纪实",63],["f26","转圈挑战","社媒短片",11],["f23","海外达人现场","社媒短片",36],["f29","DTALK 共创者说","人物纪实",594],["f07","中国也进世界杯了？","社媒短片",68],["f10","找不到工作怎么办","社媒短片",80],["f14","深圳跨境电商展","活动现场",73],["f20","深圳 CCBEC 预热","品牌内容",43],["f13","泉州招商会","活动现场",50],["f25","英语销冠","社媒短片",116],["f15","单雄招商","品牌内容",27],["f27","做敦煌网要花多少钱","社媒短片",71]].map(([id,title,group,duration])=>({id,title,group,duration,url:'assets/'+id+'.mp4',tiny:'assets/'+id+'-tiny.mp4',sd:'assets/'+id+'-sd.mp4'}))
+const $=q=>document.querySelector(q),player=$('#player'),retry=$('#retry'),quality=$('#quality'),message=$('#message'),modal={open:true}
+let current,version=0,index=0
+const levels=['tiny','sd','hd'],labels={tiny:'省流',sd:'流畅',hd:'高清'}
+let tier='hd',waitTimer,slowCeiling=2,resumeAt=0
+// Use transfer timings from this site. A fast Wi-Fi link can still have a slow route to Pages.
+function initialQuality(){
+  if(location.protocol==='file:')return 'hd'
+  const net=navigator.connection
+  if(net?.saveData||['slow-2g','2g','3g'].includes(net?.effectiveType))return 'tiny'
+  const samples=performance.getEntriesByType('resource').filter(x=>x.name.startsWith(location.origin+'/')&&x.transferSize>20000&&x.duration>0)
+  let cap=1
+  if(samples.length){
+    const bytes=samples.reduce((n,e)=>n+e.transferSize,0)
+    const elapsed=Math.max(...samples.map(e=>e.responseEnd))-Math.min(...samples.map(e=>e.startTime))
+    const rate=bytes/Math.max(elapsed,1)
+    cap=rate<85?0:rate>670?2:1
+  }
+  return levels[Math.min(slowCeiling,cap)]
+}
+function resetPlayer(){
+  version++
+  clearTimeout(waitTimer)
+  player.onplaying=player.onwaiting=player.onpause=player.onloadedmetadata=player.oncanplay=player.onerror=null
+  message.textContent='';retry.hidden=true
+  player.pause();player.removeAttribute('src');player.removeAttribute('poster');player.load()
+}
+function setVideo(level,at=0,play=true){
+  const f=current
+  if(!f||!modal.open)return
+  resetPlayer()
+  const id=version
+  tier=level
+  resumeAt=at
+  const multi=!!(f.sd&&f.tiny)
+  quality.hidden=!multi
+  quality.options[0].textContent='自动 · '+labels[tier]
+  if(f.cover)player.poster=f.cover
+  const lite=document.getElementById('lite-link')
+  if(lite){
+    lite.hidden=!multi
+    if(multi)lite.href='watch.html#'+f.id
+  }
+  const status=(text='',canRetry=false)=>{
+    if(version!==id)return
+    message.textContent=text;retry.hidden=!canRetry
+  }
+  const clear=()=>{if(id===version){clearTimeout(waitTimer);status()}}
+  const fail=hard=>{
+    if(id!==version||!modal.open||(!hard&&(player.paused||player.ended||player.readyState>=3)))return
+    clearTimeout(waitTimer)
+    if(multi&&quality.value==='auto'&&tier!=='tiny'){
+      slowCeiling=0
+      setVideo('tiny',player.currentTime||resumeAt)
+      return
+    }
+    status(hard?'加载失败，请检查网络后重试。':tier==='tiny'?'网络较慢，仍在缓冲…':'网络较慢，可切换到省流模式。',true)
+  }
+  const watch=()=>{
+    if(id!==version||player.paused||player.ended)return
+    clearTimeout(waitTimer)
+    status('正在缓冲…')
+    waitTimer=setTimeout(()=>fail(false),tier==='tiny'?12000:6500)
+  }
+  player.onwaiting=watch
+  player.onerror=()=>fail(true)
+  player.onloadedmetadata=()=>{
+    if(version!==id)return
+    if(at>0)player.currentTime=Math.min(at,Math.max(0,player.duration-.2))
+    resumeAt=0
+  }
+  player.onplaying=player.oncanplay=clear
+  player.onpause=()=>{if(!player.error)clear()}
+  player.preload='auto'
+  player.src=(multi&&tier!=='hd'?f[tier]:f.url)
+  if(play){
+    player.play().catch(err=>{
+      if(id!==version||err.name==='AbortError')return
+      if(err.name==='NotAllowedError'){clear();status('点按画面中的播放按钮继续。')}
+      else fail(true)
+    })
+    watch()
+  }
+}
+quality.onchange=()=>{
+  const selected=quality.value==='auto'?initialQuality():quality.value
+  if(current&&(selected!==tier||player.error))setVideo(selected,player.currentTime||resumeAt,!player.paused||!!player.error)
+}
+retry.onclick=()=>setVideo(tier,player.currentTime||resumeAt)
+
+const pad=i=>String(i).padStart(2,'0'),time=n=>pad(Math.floor(n/60))+':'+pad(n%60)
+const listing=$('.playlist'),playButton=$('#play')
+const rows=films.map((film,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<i>'+pad(i+1)+'</i><span></span><time>'+time(film.duration)+'</time>'
+ b.querySelector('span').textContent=film.title
+ b.onclick=()=>loadFilm(i,true)
+ listing.append(b)
+ return b
+})
+function loadFilm(n,start){
+ index=(n+films.length)%films.length
+ current=films[index]
+ rows.forEach((r,i)=>r.setAttribute('aria-current',String(index===i)))
+ $('#meta').textContent=pad(index+1)+' / '+films.length+'　·　'+current.group+'　·　'+time(current.duration)
+ $('#title').textContent=current.title
+ document.title=current.title+' · LI YI'
+ player.classList.toggle('portrait',["f09","f26","f23","f29","f07","f10","f14","f20","f13","f25","f15","f27"].includes(current.id))
+ playButton.classList.toggle('cover',index===0)
+ if(!start)return
+ playButton.hidden=true
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+current.id)
+ setVideo(quality.value==='auto'?initialQuality():quality.value)
+ if(matchMedia('(max-width:810px)').matches)scrollTo(0,0)
+}
+const changeQuality=quality.onchange
+quality.onchange=()=>{if(playButton.hidden)changeQuality()}
+playButton.onclick=()=>loadFilm(index,true)
+$('#prev').onclick=()=>loadFilm(index-1,true)
+$('#next').onclick=()=>loadFilm(index+1,true)
+function selectFromLink(){
+ resetPlayer()
+ playButton.hidden=false
+ loadFilm(Math.max(0,films.findIndex(f=>f.id===location.hash.slice(1))),false)
+}
+window.addEventListener('hashchange',selectFromLink)
+selectFromLink()
+</script>
+</body></html>
