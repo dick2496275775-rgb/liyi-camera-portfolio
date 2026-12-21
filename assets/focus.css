@@ -1,0 +1,74 @@
+.passage{height:395svh;position:relative;background:var(--paper)}
+.opening{position:sticky;top:0;height:100svh;width:100%;overflow:hidden;isolation:isolate}
+.sky-stage,.studio,.instrument,.depth{position:absolute;inset:0;pointer-events:none}
+.sky-stage{z-index:0;transform-origin:center;perspective:1050px}
+.depth{will-change:transform}
+.floating{display:block;position:absolute;top:var(--y);left:var(--x);width:var(--w);transform:translate(-50%,-50%);pointer-events:auto;animation:float var(--time) var(--offset) ease-in-out infinite alternate;isolation:isolate}
+.floating img{display:block;object-fit:cover;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;transform:perspective(540px) rotateY(calc(var(--dir) * 18deg)) rotateZ(var(--a));filter:brightness(var(--lit)) saturate(.87);transition:filter .6s,transform .72s cubic-bezier(.16,1,.3,1);border-radius:2px}
+.floating.machine img{object-fit:contain}
+.paused .floating,.in-motion .floating{animation-play-state:paused}
+@keyframes float{from{translate:calc(var(--dir) * -1.4vw) -1.7svh;rotate:-4deg}to{translate:calc(var(--dir) * 1.5vw) 1.8svh;rotate:5deg}}
+@media(hover:hover){.floating:hover{z-index:5}.floating:hover img{transform:scale(1.5);filter:brightness(1.02)}}
+.studio{z-index:1;background:radial-gradient(ellipse at 52% 50%,#24272b 0%,#0e1013 47%,#030303 88%);opacity:0}
+.instrument{z-index:3}
+#cameraCanvas{display:block;width:100%;height:100%}
+#still{position:absolute;object-fit:contain}
+#orbit{z-index:5;position:absolute;cursor:grab;touch-action:pan-y pinch-zoom;outline-offset:-5px}
+#orbit:active{cursor:grabbing}
+.head{position:absolute;top:clamp(18px,4.2svh,54px);z-index:10;left:0;width:100%;display:flex;justify-content:center;pointer-events:none}
+.rail,.rail nav,.rail a,.jump,.subtitle,.camera-actions,.camera-actions>*,.drag-tip,.sky-controls,.guide{display:flex;align-items:center;justify-content:center}
+.rail{pointer-events:auto;gap:clamp(48px,6vw,120px);background:#0e0e0ece;backdrop-filter:blur(20px);border-radius:80px;color:#fcfcfc;border:1px solid #ffffff19;padding:7px 8px 7px 22px;box-shadow:0 6px 36px #0002,0 0 19px #fff1;font-size:13px}
+.logo{gap:10px;font-weight:600;letter-spacing:.02em}
+.aperture{font-size:25px;color:#c2dbff;transition:transform .6s}.logo:hover .aperture{transform:rotate(80deg)}
+.rail nav{gap:clamp(24px,2.35vw,44px)}
+.rail nav a{font-weight:450;color:#bbb;transition:.35s;min-height:34px}
+.rail nav a:hover{color:white}
+.rail nav .talk{border-radius:50px;background:#f9f9f7;padding:0 17px;color:#0c0c0c;gap:10px;font-weight:550}
+.rail nav .talk:hover{color:#030303;background:white;transform:scale(1.04)}
+.hero{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.hero-copy{position:relative;text-align:center;bottom:2.8%;width:100%}
+.hero h1{font-size:min(8.23vw,16svh,200px);line-height:1.13;letter-spacing:-.066em;font-weight:212;white-space:nowrap}
+.hero h1 span{display:inline-block}
+.subtitle{gap:15px;font-size:clamp(13px,1.02vw,18px);color:var(--dim);margin-top:clamp(12px,2svh,26px);letter-spacing:.065em}
+.jump{gap:11px;border-radius:30px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:460;letter-spacing:0;pointer-events:auto;transition:.35s;padding:8px 16px;font-size:13px}
+.jump svg{width:17px}
+.camera-actions,.drag-tip,.sky-controls,.guide,.technical{position:absolute;z-index:7}
+.camera-actions{opacity:0;color:white;border:1px solid #ffffff26;backdrop-filter:blur(20px);background:#1b1c1fbb;left:50%;transform:translateX(-50%);bottom:clamp(18px,5.5svh,72px);gap:4px;padding:5px;border-radius:50px;font-size:13px}
+.camera-actions button,.camera-actions a{min-width:66px;height:36px;padding:0 14px;border-radius:100px;white-space:nowrap;transition:color .22s,background .22s}
+.camera-actions button:hover,.camera-actions a:hover{background:#ffffff2b}
+.camera-actions button.active{color:#151518;background:#fbfbfd}
+.camera-actions button.back-home{min-width:36px;padding:0;width:36px}
+.camera-actions .back-home svg{font-size:17px}
+.camera-actions .to-films{color:#c1d8fb}
+.sky-controls,.guide{bottom:clamp(20px,4.6svh,66px);font-size:12px}
+.sky-controls{left:4%;padding:3px;gap:2px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.sky-controls button{height:30px;font:11px var(--mono);letter-spacing:.035em;padding:0 11px;color:var(--dim);text-transform:uppercase;border-radius:3px;border:1px solid transparent}
+.sky-controls button:not(#pause)[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--soft)}
+.sky-controls #pause{display:grid;place-items:center;width:31px;padding:0;font-size:15px}
+.guide{right:4%;gap:11px;color:var(--dim);height:37px;letter-spacing:.09em}
+.guide:hover{color:var(--ink)}.guide svg{width:16px;height:16px}
+.drag-tip{pointer-events:none;white-space:nowrap;color:var(--dim);transform:translateX(-50%);gap:8px;letter-spacing:.035em;font-size:11px}
+.drag-tip svg{font-size:16px}
+.technical{pointer-events:none;top:max(80px,12.75svh);opacity:0;width:100%;text-align:center;color:#fff}
+#moment{font-size:clamp(24px,min(2.8vw,4.7svh),56px);letter-spacing:-.035em;font-weight:420;line-height:1.25}
+#detail{font-size:clamp(12px,1vw,18px);color:#bcbec3;font-weight:400;letter-spacing:.06em;margin-top:6px}
+.is-studio .head{top:2.1svh}
+.head{transition:top .36s}
+.is-studio .rail{background:#14141891;box-shadow:none}
+.light .opening:not(.is-studio) .rail{box-shadow:0 5px 24px #0002}
+@media(max-width:760px){
+ .passage{height:352svh}.head{top:3svh}.rail{gap:7vw;padding:6px 6px 6px 14px;font-size:12px}.logo{gap:6px}.aperture{font-size:22px}
+ .rail nav{gap:4vw}.rail nav .talk{padding:0 12px;gap:6px}.rail nav a[href="#works"]{display:none}
+ .hero-copy{bottom:1.6%}.hero h1{font-size:min(14vw,8.4svh);line-height:1.02;white-space:normal}.hero h1 span{display:block}
+ .subtitle{font-size:12px;gap:12px;margin-top:2.2svh}.jump{font-size:12px;padding:7px 12px;gap:6px}
+ .floating.wide{display:none}.floating{top:var(--my);left:var(--mx);width:var(--mw)}
+ .technical{top:max(74px,12.5svh)}
+ .camera-actions{padding:4px;gap:2px;bottom:max(18px,4svh)}
+ .camera-actions button,.camera-actions a{font-size:12px;min-width:48px;padding:0 10px;height:34px}
+ .camera-actions button.back-home{width:32px;min-width:32px}
+ .guide,.sky-controls{bottom:3svh}.sky-controls button{padding:0 8px}.drag-tip{font-size:10px}
+}
+@media(max-width:368px){.rail{gap:5vw}.rail nav{gap:3vw}.rail nav .talk{padding:0 9px}}
+@media(max-height:630px){.technical{top:66px}#detail{display:none}.camera-actions{bottom:15px}.head,.is-studio .head{top:10px}.drag-tip{font-size:10px}}
+@media(max-height:510px){.hero h1{font-size:14svh;white-space:nowrap}.hero h1 span{display:inline-block}.hero-copy{bottom:5%}.technical{top:55px}.drag-tip{display:none}.subtitle{margin-top:8px}.rail{padding-block:4px}.rail nav a{min-height:29px}.camera-actions{bottom:5px}.camera-actions button,.camera-actions a{height:30px}.sky-controls,.guide{bottom:12px}#moment{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.passage{height:auto}.opening{position:relative;top:auto;min-height:540px}}
